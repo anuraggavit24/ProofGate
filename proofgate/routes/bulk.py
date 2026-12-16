@@ -1,5 +1,6 @@
 """Bulk upload: many files reviewed one after another in the background.
 """
+from envnum import env_float, env_int  # noqa: F401
 import os
 from pathlib import Path
 from fastapi import File, Form, Request, UploadFile
@@ -36,8 +37,8 @@ from proofgate.routes.creator import (  # noqa: F401
 
 
 # ============================================================ bulk upload queue
-BULK_MAX_FILES = int(os.environ.get("BULK_MAX_FILES", "10"))
-BULK_MAX_PENDING = int(os.environ.get("BULK_MAX_PENDING", "30"))
+BULK_MAX_FILES = env_int("BULK_MAX_FILES", 10)
+BULK_MAX_PENDING = env_int("BULK_MAX_PENDING", 30)
 
 
 def process_job(job):

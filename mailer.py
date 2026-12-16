@@ -9,6 +9,7 @@ Two ways, tried in this order:
 Without either, nothing is sent and send() returns False, so callers show the link on screen instead.
 send() never raises; the reason for the last failure is kept in last_error for the settings check.
 """
+from envnum import env_float, env_int  # noqa: F401
 import os
 
 last_error = ""
@@ -48,7 +49,7 @@ def _smtp(to, subject, text):
     m["From"] = f'{os.environ.get("MAIL_FROM_NAME", "ProofGate")} <{os.environ["MAIL_FROM"]}>'
     m["To"], m["Subject"] = to, subject
     m.set_content(text)
-    port = int(os.environ.get("SMTP_PORT", "587"))
+    port = env_int("SMTP_PORT", 587)
     host = os.environ["SMTP_HOST"]
     if port == 465:
         s = smtplib.SMTP_SSL(host, port, timeout=15)

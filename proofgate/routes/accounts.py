@@ -1,5 +1,6 @@
 """Sign-up, sign-in, invites, one-time codes, password reset, the account page and email notifications.
 """
+from envnum import env_float, env_int  # noqa: F401
 import io
 import json
 import os
@@ -472,7 +473,7 @@ def team_bulk_send(request: Request, iid: int, code: str = Form("")):
 
 
 # ============================================================ safety: OTP, limits, notifications, account
-INVITES_PER_DAY = int(os.environ.get("INVITES_PER_DAY", "100"))
+INVITES_PER_DAY = env_int("INVITES_PER_DAY", 100)
 OTP_SESSION_MINUTES = 30
 
 
@@ -544,7 +545,7 @@ def invites_left_today(u):
 def reset_cooldown_for(user):
     """Minutes between reset emails for this person: their company's setting (the strictest one if they work
     with several companies), else RESET_COOLDOWN_MIN, else 10."""
-    default = int(os.environ.get("RESET_COOLDOWN_MIN", "10"))
+    default = env_int("RESET_COOLDOWN_MIN", 10)
     ids = [user["brand_id"]] if user["role"] == "admin" else [m["brand_id"] for m in q(
         "SELECT brand_id FROM memberships WHERE user_id=?", (user["id"],))]
     vals = []
@@ -559,7 +560,7 @@ def reset_cooldown_for(user):
 
 def security_card(u):
     reg = load_reg(u)
-    cd = reg.get("security", {}).get("reset_cooldown_min", int(os.environ.get("RESET_COOLDOWN_MIN", "10")))
+    cd = reg.get("security", {}).get("reset_cooldown_min", env_int("RESET_COOLDOWN_MIN", 10))
     return ui.card("Security",
                    f'<form method="post" action="/admin/security" data-lock><label for="rc">Password reset cool-down (minutes)</label>'
                    f'<input class="u-w200" id="rc" name="reset_cooldown_min" type="number" min="1" max="1440" value="{int(cd)}">'

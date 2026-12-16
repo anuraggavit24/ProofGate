@@ -1,5 +1,6 @@
 """Creator pages: dashboard, submit content (file, link, page, pasted copy), upload limits.
 """
+from envnum import env_float, env_int  # noqa: F401
 import hashlib
 import json
 import os
@@ -339,7 +340,7 @@ def upload_text(request: Request, brand_id: int = Form(...), text: str = Form(..
     sha = hashlib.sha256(body.encode("utf-8")).hexdigest()
     return run_review(u, brand_id, path, sha, name, "auto",
                       hint_pid=int(project_id) if project_id.isdigit() else None)
-UPLOADS_PER_HOUR = int(os.environ.get("UPLOADS_PER_HOUR", "30"))
+UPLOADS_PER_HOUR = env_int("UPLOADS_PER_HOUR", 30)
 
 
 def too_many_uploads(u, adding=1):

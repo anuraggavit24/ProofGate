@@ -21,6 +21,7 @@ What it can never do
   page says the AI review was not available.
 """
 
+from envnum import env_float, env_int  # noqa: F401
 import hashlib
 import json
 import os
@@ -31,7 +32,7 @@ from datetime import datetime
 import rewrite
 
 import llm
-DAILY_CAP = int(os.environ.get("AI_REVIEW_DAILY_CAP", "200"))      # new (non-cached) reviews per company per day
+DAILY_CAP = env_int("AI_REVIEW_DAILY_CAP", 200)      # new (non-cached) reviews per company per day
 PROMPT_VERSION = "4"
 DB_PATH = None
 CATEGORIES = ("paraphrase", "tone", "terminology", "clarity", "unsupported", "low_confidence")

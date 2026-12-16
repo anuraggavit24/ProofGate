@@ -9,6 +9,7 @@ but a changed line (for example a different price) is always kept.
 Fail-safe: if OCR is off, Tesseract is missing or anything breaks, read_screen returns None and the
 review carries on as speech-only (and says so).
 """
+from envnum import env_float, env_int  # noqa: F401
 import os
 import re
 import shutil
@@ -19,12 +20,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 OCR_ENABLED = os.environ.get("OCR_ENABLED", "1") != "0"
-OCR_FPS = float(os.environ.get("OCR_FPS", "2"))              # regular frames per second
-OCR_SCENE = float(os.environ.get("OCR_SCENE", "0.01"))        # scene-change sensitivity (lower = more frames)
-OCR_MAX_FRAMES = int(os.environ.get("OCR_MAX_FRAMES", "400"))
+OCR_FPS = env_float("OCR_FPS", 2)              # regular frames per second
+OCR_SCENE = env_float("OCR_SCENE", 0.01)        # scene-change sensitivity (lower = more frames)
+OCR_MAX_FRAMES = env_int("OCR_MAX_FRAMES", 400)
 OCR_LANGS = os.environ.get("OCR_LANGS", "eng+hin+mar")       # packs that are not installed are skipped automatically
-OCR_WORKERS = int(os.environ.get("OCR_WORKERS", "3"))
-OCR_BUDGET = float(os.environ.get("OCR_BUDGET", "75"))      # seconds; after this the rest is left unread and reported as partial
+OCR_WORKERS = env_int("OCR_WORKERS", 3)
+OCR_BUDGET = env_float("OCR_BUDGET", 75)      # seconds; after this the rest is left unread and reported as partial
 MIN_CONF = 40
 
 # Tesseract is found on PATH, or in its default Windows install folders (so a missing PATH entry doesn't break OCR)

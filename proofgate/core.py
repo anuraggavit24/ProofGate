@@ -1,6 +1,7 @@
 """Configuration, the FastAPI app and its middleware (sessions, CSRF same-origin check), the database, the
 signed-in user, and the page shell every screen is drawn in.
 """
+from envnum import env_float, env_int  # noqa: F401
 import html
 import sys
 import json
@@ -72,8 +73,8 @@ MODE = os.environ.get("TRANSCRIBE_MODE", "groq")  # groq | local
 LINKS_ENABLED = os.environ.get("LINKS_ENABLED", "1") == "1"
 MAX_MB = 60
 MAX_SECONDS = 180
-VOICE_MIN_AVG = float(os.environ.get("VOICE_MIN_AVG", "0.6"))
-VOICE_MAX_LOW = float(os.environ.get("VOICE_MAX_LOW", "0.4"))
+VOICE_MIN_AVG = env_float("VOICE_MIN_AVG", 0.6)
+VOICE_MAX_LOW = env_float("VOICE_MAX_LOW", 0.4)
 THRESHOLD = 0.65
 AV_EXT = {".mp4", ".mov", ".mkv", ".webm", ".m4a", ".mp3", ".wav", ".aac", ".ogg"}
 ALLOWED = AV_EXT | FMT.IMAGE_EXT | FMT.DOC_EXT

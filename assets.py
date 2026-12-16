@@ -25,6 +25,7 @@ Limits: contrast uses OCR boxes only; logo match is template-based; colour-word
 and font checks are keyword heuristics, not true vision or font ID.
 """
 
+from envnum import env_float, env_int  # noqa: F401
 import os
 import re
 
@@ -206,7 +207,7 @@ def find_logo(img_bgr, logo_bgr):
     return best
 
 
-LOGO_MATCH = float(os.environ.get("LOGO_MATCH", "0.7"))
+LOGO_MATCH = env_float("LOGO_MATCH", 0.7)
 
 # Finding types produced by this module (kept across confirm re-runs).
 ASSET_TYPES = {
