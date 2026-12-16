@@ -114,5 +114,5 @@ Uploaded files are deleted after review. The report, the extracted text and the 
 
 - SQLite and one process are right for a pilot. At scale: a managed Postgres with row-level security per company, the review queue (`jobs.py`) on Redis workers, and media on object storage.
 - The red team attacks text and images, including Hinglish, Hindi and Marathi outcome promises. Spoken audio is not attacked yet.
-- Promises in other words are the known weak spot. A structural rule (money or outcome word plus certainty or future word in one sentence) sends them to a person; on the frozen held-out set it missed 2 of 37 violations and held 4 of 18 clean ads.
+- Promises in other words are the known weak spot. A structural rule (money or outcome word plus certainty or future word in one sentence) sends them to a person; on the two frozen held-out sets (first runs) it missed 4 of 57 violations and held 4 of 29 clean ads.
 - RERA numbers are checked for format, not looked up on a state register.

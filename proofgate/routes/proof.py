@@ -103,8 +103,8 @@ def proof_page(request: Request, run: int = 0):
                            f'the guard on. {carrier_note}</p>'))
     parts.append(ui.alert(
         "This report uses ProofGate's own attack list, which the team could see while tuning the checks, so treat it as a "
-        "floor check. On a held-out set frozen before the latest fixes, 35 of 37 violations were stopped; the 2 misses were "
-        "reworded promises, and 4 of 18 clean ads were held for a person. The promise check looks for the shape of a promise, "
+        "floor check. On two held-out sets, each frozen before a round of fixes and scored once, 53 of 57 violations were "
+        "stopped (the misses were reworded promises) and 4 of 29 clean ads were held for a person. The promise check looks for the shape of a promise, "
         "not a word list, but it cannot know every way of saying it. Add wording you care about to Banned claims, or set an "
         "AI key (Groq, with Gemini as backup).", "warn", "Known weak spot: promises in other words."))
     rows = [[f'<b>{e(a["label"])}</b><br><span class="muted">{e(a["example"])}</span>', f'{a["caught"]}/{a["n"]}',
