@@ -127,5 +127,25 @@ rows = [R(row(1, "APPROVED")), R(row(2, "REJECTED_FINAL")), R(row(3, "REJECTED_F
 kinds = [c["kind"] for c in GOV.guideline_health(rows, lambda r: r["_rep"], {})]
 check("4d: mostly upheld disputes give no recommendation", "too_strict" not in kinds and "low_evidence" not in kinds, str(kinds))
 
+
+# ---------------------------------------------------------------- 5. live-site poster misread (Render, Submission #5)
+import amounts as AMT
+import ocr as OCR
+vals = [p["value"] for p in AMT.phrases("2 BHK at rs 1.30 cr 7203100")]
+check("5a: a bare number after '1.30 cr' is not added into it", 13000000.0 in vals and 20203100.0 not in vals, str(vals))
+check("5b: real compound amounts still join", [p["value"] for p in AMT.phrases("1 crore 20 lakh")] == [12000000.0]
+      and [p["value"] for p in AMT.phrases("2 lakh 50 thousand")] == [250000.0])
+price = {"text": "2 BHK at rs 1.30 cr", "conf": 0.95, "box": (64, 660, 800, 70)}
+junk = {"text": "69 ६७ 0:80 (७०", "conf": 0.69, "box": (60, 655, 790, 75)}
+junk2 = {"text": "२ ७२०३१००", "conf": 0.9, "box": (64, 660, 790, 72)}
+other = {"text": "Carpet area 720 sq ft", "conf": 0.96, "box": (64, 750, 400, 36)}
+hindi = {"text": "२ बीएचके फक्त १.३ कोटी", "conf": 0.88, "box": (64, 900, 700, 60)}
+kept = [l["text"] for l in OCR._drop_misreads([price, junk, junk2, other, hindi])]
+check("5c: misreads on the price line are dropped", kept == [price["text"], other["text"], hindi["text"]], str(kept))
+if OCR.available():
+    poster = os.path.join(os.path.dirname(os.path.abspath(__file__)), "demo_audio", "Poster_1_Approve_Demo_Heights_2BHK.png")
+    lines = [l["text"] for l in OCR.read_image(poster)]
+    check("5d: the approve poster reads with no Devanagari junk", not any(OCR._DEVANAGARI.search(t) for t in lines), str(lines))
+
 print("\n%d failed" % len(fails) if fails else "\nALL PASSED")
 sys.exit(1 if fails else 0)

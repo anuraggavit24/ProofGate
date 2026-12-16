@@ -198,6 +198,7 @@ def _combinable(prev, v):
 def _compose(items):
     """items: [(kind, value)] of one candidate phrase. Returns (value, multipliers_seen) or None."""
     total, cur, prev, last_mult, seen, pending = 0.0, None, None, None, [], 0.0
+    frac_closed = False
     i = 0
     while i < len(items):
         kind, v = items[i][0], items[i][1]
@@ -235,10 +236,16 @@ def _compose(items):
             else:
                 if last_mult is not None and v >= last_mult:
                     return None                              # order must go down: crore, lakh, thousand
-                total += (cur if cur is not None else 1) * v
+                if frac_closed:
+                    return None                              # "1.30 cr 20 lakh": a decimal amount is already complete
+                c = cur if cur is not None else 1
+                total += c * v
+                frac_closed = c != int(c)
                 cur, prev, last_mult = None, None, v
                 seen.append(v)
         i += 1
+    if seen and cur is not None and (frac_closed or cur >= 1000):
+        return None                                          # "1.30 cr 7203100": a big bare number is a different amount
     return total + (cur or 0), seen
 
 

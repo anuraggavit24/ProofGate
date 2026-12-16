@@ -263,6 +263,7 @@ def read_image(path):
     for l in best.values():
         lines.append({"start": 0, "end": 0, "text": normalise(l["text"]), "raw": l["text"], "conf": l["conf"],
                       "box": l["box"], "text_h": l["text_h"]})
+    lines = _drop_misreads(lines)
     lines = _drop_contained(lines)
     lines.sort(key=lambda l: (l["box"][1], l["box"][0]))
     return pair_lines(lines)
@@ -273,6 +274,45 @@ def read_image_bytes(data, suffix=".png"):
         p = Path(d) / ("img" + suffix)
         p.write_bytes(data)
         return read_image(p)
+
+
+def _iou(a, b):
+    ax, ay, aw, ah = a
+    bx, by, bw, bh = b
+    ix = max(0, min(ax + aw, bx + bw) - max(ax, bx))
+    iy = max(0, min(ay + ah, by + bh) - max(ay, by))
+    inter = ix * iy
+    union = aw * ah + bw * bh - inter
+    return inter / union if union else 0.0
+
+
+_DEVANAGARI = re.compile(r"[\u0900-\u097F]")
+
+
+def _drop_misreads(lines):
+    """Several passes read the same place. When two different readings cover mostly the same box, the clearly
+    less confident one is a misread (for example the Hindi model reading large English type as "69 ६७ 0:80 (७०"),
+    and its digits must not become a price. A Devanagari reading that sits on a confident Latin line is dropped
+    even when its own confidence looks fine."""
+    keep = []
+    for l in lines:
+        bad = False
+        for o in lines:
+            if o is l or _key(o["text"]) == _key(l["text"]):
+                continue
+            iou = _iou(l["box"], o["box"])
+            if iou < 0.4:
+                continue
+            if o["conf"] - l["conf"] >= 0.15:
+                bad = True
+            elif (_DEVANAGARI.search(l["text"]) and not _DEVANAGARI.search(o["text"])
+                  and o["conf"] >= 0.85 and o["conf"] >= l["conf"]):
+                bad = True
+            if bad:
+                break
+        if not bad:
+            keep.append(l)
+    return keep
 
 
 def _drop_contained(lines):
