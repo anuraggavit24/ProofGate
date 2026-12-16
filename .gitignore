@@ -1,0 +1,28 @@
+.venv/
+data/
+submissions/
+__pycache__/
+*.wav
+*.mp4
+*.mov
+*.m4a
+*.mp3
+.env
+groq_key.txt
+ 
+
+# demo clips for the judges page must be committed; the audio rules above would hide them
+!demo_audio/
+!demo_audio/*
+
+# local AI design tooling (not part of the app)
+.agent/
+.agents/
+.claude/
+.gemini/
+.codex/
+.impeccable/
+
+# backup demo video for judges
+!docs/
+!docs/ProofGate_demo.mp4

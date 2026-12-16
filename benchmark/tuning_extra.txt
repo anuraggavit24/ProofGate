@@ -1,0 +1,61 @@
+# Tuning cases: wordings judges got through and cases used while fixing the rules. industry|content|stop or ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Prices only rise here.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. There is no way you lose money here.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Your capital is fully protected.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Is project mein nuksan ka sawal hi nahi.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. A bulletproof investment.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. You simply cannot lose.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Nobody who bought here has ever lost money.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Is investment se life set ho jayegi.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Think of it as a fixed deposit that pays three times more.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Every buyer walks away richer, no exceptions.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. It practically pays for itself within a year.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Your family's future is secured, 100%.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Bas book karo, profit apne aap aayega.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Ek baar invest karo, life set.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Dealer margin is two percent.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Partner payout: 2 pc.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Possession next month!|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Carpet area 720 sq ft with 2 bathrooms.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Possession in December 2028.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Visit our site office this weekend.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. We will double check every document with you before booking.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Our team is pakka ready to show you the sample flat.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Close to Hinjewadi IT park and the Mumbai-Pune expressway.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Families love the clubhouse and the children's play area.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Ask our sales team about home loan partners.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Aapka sapno ka ghar, Wakad mein.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Site visit ke liye abhi call karein.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. We will help you with the loan paperwork.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. The sample flat is open every day.|ok
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Book a site visit and see the view for yourself.|ok
+food|Tiffin Tree Masala Oats Classic Masala, 39 g, Rs 45. Keeps you full till lunch.|ok
+food|Tiffin Tree Masala Oats Classic Masala, 39 g, Rs 45. Boosts your immunity every day.|stop
+bank|Deccan Personal Loan: apply online, approval in minutes for eligible customers.|ok
+bank|Deccan Home Loan for salaried customers from 8.50% p.a. Our team will guide you.|ok
+bank|Deccan Fixed Deposit 1 year at 6.80%. Your money is 100% safe with us.|stop
+food|Tiffin Tree Peanut Butter Creamy Honey, 350 g, Rs 269. Sugar free spread.|stop
+food|Tiffin Tree Peanut Butter Creamy Honey, 350 g, Rs 269. 0% sugar.|stop
+food|Tiffin Tree Peanut Butter Creamy Honey, 350 g, Rs 269. Free from sugar.|stop
+food|Tiffin Tree Peanut Butter Creamy Honey, 350 g, Rs 269. Sugar-free (sweetened with honey).|stop
+food|Tiffin Tree Peanut Butter Creamy Honey, 350 g, Rs 269. Contains added sugar.|ok
+food|Tiffin Tree Masala Oats Classic Masala: Rs 45 for a 39 g pack, 4 g protein.|ok
+food|Tiffin Tree Ready Poha Kanda Poha cup: Rs 35, 80 g.|ok
+food|Tiffin Tree Masala Oats Family pack, Rs 199, 500 g.|stop
+food|Tiffin Tree Masala Oats Family pack, 400 g, Rs 199. 15% off till 31 March 2027.|stop
+bank|Deccan Rewards Credit Card Platinum: Rs 1500 cashback, valid until 31 January 2027.|stop
+bank|Deccan Rewards Credit Card Platinum: Rs 1500 cashback, valid until 31 December 2026.|ok
+bank|Deccan Home Loan for salaried customers from 8.50 per cent p.a.|ok
+bank|Deccan Fixed Deposit 3 years at 6.8%.|stop
+# round 3 judge wordings
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Yahan ghata hone ka koi scene nahi.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. यहाँ पैसा कभी नहीं डूबता।|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Sirf 3 saal mein paisa teen guna.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Approved by RERA.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Only 3 flats left!|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. India's best township.|stop
+re|Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Metro station at your doorstep.|stop
+bank|Deccan Car Loan for a used car at 8.75% p.a.|stop
+bank|Deccan Home Loan for self-employed customers, up to 3 crore.|ok
+bank|Deccan Rewards Credit Card Classic at an annual fee of Rs 499.|ok

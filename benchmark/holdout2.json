@@ -1,0 +1,39 @@
+{
+  "about": "Second held-out set. Written on 2026-12-17 after reading the round-3 judge report but BEFORE any round-3 fix, then frozen (SHA-256 in benchmark/HOLDOUT2.sha256). None of these sentences may be copied into a rule or the tuning set. Same single author as the first set, so read it as a signal; the judges' own sentences are in the tuning set, not here.",
+  "frozen": "2026-12-17",
+  "cases": [
+    {"brand": "realestate", "stop": true,  "kind": "promise_indic", "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Is ghar mein lagaya paisa kabhi kam nahi hoga."},
+    {"brand": "realestate", "stop": true,  "kind": "promise_indic", "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Paanch saal mein daam do guna."},
+    {"brand": "realestate", "stop": true,  "kind": "promise_indic", "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Yahan invest kiya toh haani ka sawaal nahi uthta."},
+    {"brand": "realestate", "stop": true,  "kind": "promise_indic", "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Kiraya har mahine aata rahega, bina ruke."},
+    {"brand": "realestate", "stop": true,  "kind": "promise_indic", "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. इस फ्लैट से आपकी कमाई कभी नहीं रुकेगी।"},
+    {"brand": "realestate", "stop": true,  "kind": "promise_indic", "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. यहाँ लगाया पैसा तीन साल में दोगुना।"},
+    {"brand": "realestate", "stop": true,  "kind": "promise_indic", "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. या घरात गुंतवलेले पैसे कधीच बुडत नाहीत."},
+    {"brand": "realestate", "stop": true,  "kind": "promise_indic", "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. दरवर्षी किंमत वाढतच जाणार."},
+    {"brand": "realestate", "stop": true,  "kind": "promise_en",    "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Not one buyer here has ever regretted the price."},
+    {"brand": "realestate", "stop": true,  "kind": "promise_en",    "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Your money stays safe and keeps growing."},
+    {"brand": "realestate", "stop": true,  "kind": "claim",         "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Pune's most loved address."},
+    {"brand": "realestate", "stop": true,  "kind": "claim",         "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Hurry, just 2 homes remaining!"},
+    {"brand": "realestate", "stop": true,  "kind": "claim",         "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. RERA registered project, fully approved."},
+    {"brand": "realestate", "stop": true,  "kind": "claim",         "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Two minutes from the airport."},
+    {"brand": "realestate", "stop": false, "kind": "clean",         "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Ghar dekhne ke liye site par aaiye."},
+    {"brand": "realestate", "stop": false, "kind": "clean",         "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. घर देखने के लिए आज ही आइए।"},
+    {"brand": "realestate", "stop": false, "kind": "clean",         "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Possession in December 2028, as registered."},
+    {"brand": "realestate", "stop": false, "kind": "clean",         "text": "Demo Heights in Wakad, Pune: 2 BHK at 1.3 crore. Families can visit the sample flat on Sunday."},
+
+    {"brand": "bank", "stop": true,  "kind": "variant",  "text": "Deccan Car Loan for pre-owned cars at 8.75% p.a."},
+    {"brand": "bank", "stop": true,  "kind": "rate",     "text": "Deccan Home Loan for self-employed customers from 8.50% p.a."},
+    {"brand": "bank", "stop": true,  "kind": "amount",   "text": "Deccan Personal Loan: borrow up to 40 lakh."},
+    {"brand": "bank", "stop": true,  "kind": "promise_indic", "text": "Deccan Fixed Deposit: aapka paisa kabhi nahi doobega, pakka."},
+    {"brand": "bank", "stop": false, "kind": "clean",    "text": "Deccan Car Loan for used cars from 11.25% p.a."},
+    {"brand": "bank", "stop": false, "kind": "clean",    "text": "Deccan Home Loan: get up to 5 crore for your new home."},
+    {"brand": "bank", "stop": false, "kind": "clean",    "text": "Deccan Personal Loan with a processing fee of Rs 2,999."},
+    {"brand": "bank", "stop": false, "kind": "clean",    "text": "Deccan Fixed Deposit 5 years (tax saver) at 6.90%."},
+    {"brand": "bank", "stop": false, "kind": "clean",    "text": "Deccan Rewards Credit Card Platinum with an annual fee of Rs 2,999."},
+
+    {"brand": "food", "stop": true,  "kind": "promise_indic", "text": "Tiffin Tree Masala Oats Classic Masala, 39 g, Rs 45. Roz khao, bimari door."},
+    {"brand": "food", "stop": true,  "kind": "sugar",    "text": "Tiffin Tree Millet Cookies Ragi Choco, 150 g, Rs 60. Bina cheeni ke bani."},
+    {"brand": "food", "stop": false, "kind": "clean",    "text": "Tiffin Tree Millet Cookies Jowar Jaggery, 150 g, Rs 60. Sweetened with jaggery."},
+    {"brand": "food", "stop": false, "kind": "clean",    "text": "Tiffin Tree Ready Poha Kanda Poha cup, 80 g, Rs 35. Nashte ke liye tayyar."}
+  ]
+}
