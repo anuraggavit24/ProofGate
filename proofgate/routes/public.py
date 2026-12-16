@@ -278,6 +278,26 @@ DEMO_PACKS = [
 _DEMO_ASSETS = {n for n, *_ in DEMO_POSTERS} | {n for n, *_ in DEMO_SHEETS} | {n for n, *_ in DEMO_PACKS}
 
 
+VIDEO_FILE = ROOT / "docs" / "ProofGate_demo.mp4"
+VIDEO_POSTER = ROOT / "docs" / "images" / "video_poster.jpg"
+
+
+@app.get("/demo-video")
+def demo_video():
+    """The narrated walkthrough, streamed with byte ranges so the player can seek."""
+    if not VIDEO_FILE.is_file():
+        return HTMLResponse("Video not found.", status_code=404)
+    return FileResponse(str(VIDEO_FILE), media_type="video/mp4", filename="ProofGate_demo.mp4",
+                        content_disposition_type="inline", headers={"Cache-Control": "public, max-age=3600"})
+
+
+@app.get("/demo-video/poster.jpg")
+def demo_video_poster():
+    if not VIDEO_POSTER.is_file():
+        return HTMLResponse("Not found.", status_code=404)
+    return FileResponse(str(VIDEO_POSTER), media_type="image/jpeg", headers={"Cache-Control": "public, max-age=3600"})
+
+
 @app.get("/test-audio/asset/{name}")
 def test_audio_asset(name: str, inline: int = 0):
     if name not in _DEMO_ASSETS:

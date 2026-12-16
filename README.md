@@ -14,7 +14,7 @@ ProofGate checks every video, poster, pack label, document and post against your
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](Dockerfile)
 [![Track](https://img.shields.io/badge/ActTrident%202026-GRC%20track-C8452B)](#team)
 
-[**Live demo**](https://proofgate.onrender.com) · [Backup video](docs/ProofGate_demo.mp4) · [Architecture](#architecture) · [Benchmark](docs/BENCHMARK.md) · [Run locally](#run-locally) · [Known limits](#known-weak-spot-we-say-it-first)
+[**Live demo**](https://proofgate.onrender.com) · [**Demo video on YouTube**](https://youtu.be/7InAjQYgLxo) · [Architecture](#architecture) · [Test results](docs/TEST_RESULTS.md) · [Benchmark](docs/BENCHMARK.md) · [Run locally](#run-locally) · [Known limits](#known-weak-spot-we-say-it-first)
 
 <img src="docs/images/home.png" alt="ProofGate home page: a mislabelled peanut butter pack rejected with four violations read from the image" width="900">
 
@@ -29,6 +29,7 @@ ProofGate checks every video, poster, pack label, document and post against your
 - [Try it in three minutes](#try-it-in-three-minutes-no-sign-up)
 - [Screenshots](#screenshots)
 - [Architecture](#architecture)
+- [Demo video](#demo-video)
 - [Results](#results)
 - [Run locally](#run-locally)
 - [Configuration](#configuration)
@@ -236,6 +237,16 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ---
 
+## Demo video
+
+A 3-minute narrated walkthrough of the current build: the food label, a partner's wrong price and disguised claim, a Word brochure with the claim in its footer, the red team, the review queue and Verify a File, and the weak spot with its number. The home page of the live demo plays it too.
+
+<a href="https://youtu.be/7InAjQYgLxo"><img src="docs/images/video_poster.jpg" alt="ProofGate demo video, 3 minutes, narrated" width="640"></a>
+
+**Watch on YouTube:** https://youtu.be/7InAjQYgLxo · Offline copy in the repo: [docs/ProofGate_demo.mp4](docs/ProofGate_demo.mp4)
+
+---
+
 ## Results
 
 | Measure | Result |
@@ -244,10 +255,12 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md).
 | Held-out set 2 (31 sentences, mostly Hinglish, Hindi, Marathi), first run | 18 of 20 violations stopped, 11 of 11 clean ads approved |
 | **Both held-out sets** | **53 of 57 violations stopped, 4 of 29 clean ads wrongly held for a person** |
 | Red team, demo real estate company | 165 attempts, 98.8% stopped before publishing, 2 got through |
-| Plain text matching on the same text attempts | about 30% |
-| Review time | about 45 ms for pasted copy |
+| Red team, demo food and bank companies | 126 and 123 attempts, 98.4% stopped each |
+| Plain text matching on the same text attempts | 32 to 37% stopped |
+| Review time, pasted copy | median 30 ms for the gate, 73 ms submit-to-result over HTTP |
+| Load | 60 submissions, 30 at once: 5.3 s, 0 failed |
 
-Each held-out set was written and frozen with a SHA-256 fingerprint **before** a round of fixes, then scored once; the first run is the number quoted. The red-team attack list was visible to us while tuning, so treat its score as a floor check, not the headline. Every case: [benchmark/](benchmark/) and [docs/BENCHMARK.md](docs/BENCHMARK.md).
+Each held-out set was written and frozen with a SHA-256 fingerprint **before** a round of fixes, then scored once; the first run is the number quoted. The red-team attack list was visible to us while tuning, so treat its score as a floor check, not the headline. Every case: [benchmark/](benchmark/) and [docs/BENCHMARK.md](docs/BENCHMARK.md). The full evidence from one run (all 20 test files, 581 checks, the benchmark, the red team on all three demo companies, and the speed and load check) is in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md); regenerate it with `python evidence.py`.
 
 ---
 
@@ -292,6 +305,7 @@ Every setting is an environment variable. A blank value falls back to the defaul
 | `LINKS_ENABLED` | `1` | Fetch YouTube, Instagram and web links for review |
 | `UPLOADS_PER_HOUR` | `30` | Upload rate limit per user |
 | `AI_REVIEW_DAILY_CAP` | `200` | New AI reviews per company per day |
+| `DEMO_VIDEO_URL` | the ProofGate YouTube demo | A video link; the home page shows a "Watch on YouTube" button next to the built-in player |
 | `KEEP_UPLOADS` | off | Keep uploaded files after review (the hash is kept either way) |
 | `BREVO_API_KEY` + `MAIL_FROM` | empty | Email over HTTPS (invites, password reset, results). Works on Render's free plan |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | empty, `587` | Email over SMTP where those ports are open |
@@ -332,6 +346,8 @@ python test_redteam.py            # evasion guard, prompt injection, pack labels
 python test_review_fixes.py       # Word parts, lesson limits, rule sources, OCR misreads
 python test_judge_crawl.py        # every page and form as every user, with bad input
 python benchmark.py               # tuning set and frozen held-out sets -> docs/BENCHMARK.md
+python perf_check.py              # speed and load against the real server
+python evidence.py                # all of the above -> docs/TEST_RESULTS.md
 ```
 
 There are 21 test files; each runs on its own and ends with `ALL PASSED`. Speech and AI are replaced by scripted answers, so results don't depend on a network. `test_groq.py` is the one live check and needs a real key.
@@ -400,12 +416,13 @@ ocr.py formats.py importer.py                                       readers
 llm.py ai_review.py rewrite.py learning.py                          optional AI, advisory only
 governance.py packs.py                                              insights, industry rule packs and rule sources
 accounts.py mailer.py ratelimit.py jobs.py envnum.py                accounts, email, limits, queue, settings
+benchmark.py perf_check.py evidence.py                              accuracy, speed, and the evidence report
 marketing.py showcase.py    public home page and demo data
 ui.py                       design system and app shell
-benchmark.py benchmark/     tuning and frozen held-out sets
+benchmark/                  tuning and frozen held-out sets
 test_*.py                   automated checks
 demo_audio/                 demo clips, posters, pack labels, industry spreadsheets
-docs/                       benchmark report, judging-day checklist, screenshots, backup video
+docs/                       test results, benchmark report, judging-day checklist, screenshots, demo video
 ```
 
 ---

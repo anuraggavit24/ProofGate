@@ -413,7 +413,8 @@ def extract_text(filename, data):
                 for cell in row.cells:
                     seen.update(p.text.strip() for p in cell.paragraphs)
         # reviewer comments are notes about the copy, not the copy, so they are not read
-        parts += docx_hidden_parts(data, seen)
+        # a blank line before each, so a header, footer or footnote is its own line, never merged into the body
+        parts += ["\n" + x for x in docx_hidden_parts(data, seen)]
         return "\n".join(parts)
     if name.endswith((".txt", ".md", ".csv")):
         return data.decode("utf-8", errors="replace")

@@ -4,6 +4,8 @@ Pure rendering. Every number on this page is passed in from the live demo data (
 stored reviews); nothing here is typed in by hand. When the demo data is not ready yet the sections say so
 instead of showing a made-up figure.
 """
+import os
+
 import html
 
 e = html.escape
@@ -90,6 +92,11 @@ CSS = """
 .lp .rules3 b{display:block;margin-bottom:6px}.lp .rules3 span{font-size:14px;color:var(--txt-2)}
 /* proof */
 .lp .dark{background:var(--ink);color:var(--txt-inv)}
+.lp .vid{margin:28px 0 22px;border-radius:14px;overflow:hidden;border:1px solid rgba(247,244,238,.14);background:#000;
+  box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.lp .vid video{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#000}
+.lp #video .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.lp #video .src a{color:var(--txt-inv)}
 .lp .dark .sub{color:var(--txt-inv-2)}
 .lp .bars{display:grid;gap:22px;margin:8px 0 30px}
 .lp .bar .lbl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;color:var(--txt-inv-2)}
@@ -230,11 +237,28 @@ def render(stats, pack, rt, roles):
     ProofGate checks every video, poster, pack label and post against your approved facts and the rules you answer to,
     before it goes out. Then it attacks its own checker, and tells you how often it gets fooled.</p>
     <div class="ctas"><a class="btn btn-red" href="#demo">Try the live demo</a>
-    <a class="btn btn-ghost" href="#proof">See it attack itself</a></div>
+    <a class="btn btn-ghost" href="#video">Watch the demo video</a></div>
     {proofline}
   </div>
   {vcard}
 </div></header>"""
+
+    # ---------------- demo video
+    yt = os.environ.get("DEMO_VIDEO_URL", "https://youtu.be/7InAjQYgLxo").strip()
+    yt_btn = (f'<a class="btn btn-red" href="{e(yt)}" target="_blank" rel="noopener">Watch on YouTube</a>' if yt else "")
+    more = (f'<p class="src">Full walkthrough and more videos on YouTube: <a href="{e(yt)}" target="_blank" '
+            f'rel="noopener">{e(yt)}</a></p>' if yt else "")
+    video = f"""
+<section id="video" class="dark"><div class="wrap">
+  <p class="eyebrow">See it in under four minutes</p>
+  <h2>A pack label, a disguised claim, a hidden footer, and the checker attacking itself.</h2>
+  <div class="vid"><video controls preload="metadata" playsinline poster="/demo-video/poster.jpg"
+    aria-label="ProofGate demo walkthrough with narration"><source src="/demo-video" type="video/mp4">
+    Your browser cannot play this video. <a href="/demo-video">Download it</a>.</video></div>
+  <div class="ctas">{yt_btn}<a class="btn btn-ghost" href="/demo-video" download>Download the video</a>
+  <a class="btn btn-ghost" href="#demo">Try it yourself</a></div>
+  {more}
+</div></section>"""
 
     # ---------------- the wrong label
     rows = _finding_rows(pack)
@@ -397,10 +421,10 @@ def render(stats, pack, rt, roles):
 <span><a href="/help">How results work</a> · <a href="/verify">Verify an approved file</a></span></div></footer>"""
 
     nav = (f'<div class="nav"><div class="wrap"><a class="logo" href="/">{SHIELD}ProofGate</a>'
-           '<nav aria-label="Sections"><a href="#label">The problem</a><a href="#how">How it works</a><a href="#proof">Proof</a>'
+           '<nav aria-label="Sections"><a href="#video">Demo video</a><a href="#label">The problem</a><a href="#how">How it works</a><a href="#proof">Proof</a>'
            '<a href="#security">Security</a><a href="#industries">Industries</a></nav><span class="grow"></span>'
            '<a class="btn btn-ghost btn-sm" href="/login">Sign in</a><a class="btn btn-red btn-sm" href="#demo">Try the demo</a></div></div>')
-    return f'<div class="lp">{nav}<main id="main">{hero}{label}{how}{proof}{security}{ind}{demo}{close}</main></div>'
+    return f'<div class="lp">{nav}<main id="main">{hero}{video}{label}{how}{proof}{security}{ind}{demo}{close}</main></div>'
 
 
 _FONT_URL = ("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600"

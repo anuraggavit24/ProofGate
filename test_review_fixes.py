@@ -65,6 +65,7 @@ check("1c: text box is read", "Price will double in two years" in txt, txt)
 check("1d: footnote is read", "Footnote: Assured rental income" in txt, txt)
 check("1e: reviewer comments are not read as copy", "Remove guaranteed" not in txt, txt)
 check("1f: body is not duplicated", txt.count("Demo Heights Wakad brochure") == 1, txt)
+check("1h: header and footer stay separate lines", "\n\nFooter: Guaranteed returns on every flat" in txt, repr(txt[-200:]))
 check("1g: a broken zip does not crash the extra reader", importer.docx_hidden_parts(b"not a zip", set()) == [])
 
 
@@ -86,6 +87,15 @@ with TestClient(main.app) as c:
           f"{st} {[f['type'] for f in rep['findings']]}")
     sid2, st2, rep2 = submit_doc(c, make_docx(footnote="Price will double in two years"))
     check("2b: banned phrase only in a footnote is caught", st2 != "AUTO_APPROVED", st2)
+
+    # ------------------------------------------------------------ 2c. demo video on the home page
+    c.get("/logout")
+    home = c.get("/").text
+    check("2c: home page has the demo video section", 'id="video"' in home and 'src="/demo-video"' in home)
+    vr = c.get("/demo-video", headers={"Range": "bytes=0-99"})
+    check("2d: the video streams with byte ranges", vr.status_code == 206 and len(vr.content) == 100, str(vr.status_code))
+    check("2e: the poster image is served", c.get("/demo-video/poster.jpg").status_code == 200)
+    c.get("/enter/partner")
 
     # ------------------------------------------------------------ 3. rule source on the result page
     page = c.get(f"/s/{sid}").text

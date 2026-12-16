@@ -7,7 +7,7 @@
 3. Open the URL once and wait about a minute: the demo data and the first red-team reports build themselves. Refresh the home page until the jar review and the red-team numbers show.
 4. Click through every demo seat once. Run the red team from Red Team Proof once to make sure it finishes.
 5. On a free Render plan the server sleeps after 15 minutes. Open the link 2 minutes before you present, or use a paid instance on the day.
-6. If the link is down, show `docs/ProofGate_demo.mp4` (95 seconds, the same walkthrough).
+6. If the live site is down, play the demo video: https://youtu.be/7InAjQYgLxo (3 minutes, narrated; offline copy in `docs/ProofGate_demo.mp4`).
 
 ## The first thing you say about accuracy
 
